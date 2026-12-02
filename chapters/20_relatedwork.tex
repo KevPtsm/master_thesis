@@ -1,0 +1,294 @@
+\chapter{Theoretical Background and Related Work}
+\label{chap:relatedwork}
+
+% One chapter covering theoretical background and prior studies, organized as a
+% dependency chain: patterns (2.1) -> reliance construct (2.2) -> measurement
+% framework (2.3) -> the two crossed + gap (2.4) -> hypotheses (2.5).
+% Serves the Introduction (defines terms it only named) and the Method chapter
+% (delivers the Schemmer framework and pattern concepts Method applies).
+
+\section{Orchestration Patterns in Multi-Agent Systems}
+\label{sec:orchestration-patterns}
+
+In a multi-agent system, orchestration is the process of coordinating the work of several agents. An \gls{op} specifies how the system assigns work, how the agents share information, and how their contributions are combined. An orchestrator coordinates the individual steps. A synthesizer combines the results into a final answer. The same agent can act as both the orchestrator and the synthesizer \autocite{tran2025multi, zhu2026}.
+
+\textcite{zhu2026} distinguish three forms of coordination. In a centralized system, one coordinator assigns tasks, collects the results, and determines the next step. Communication between agents passes through this coordinator. In a decentralized system, the agents coordinate directly with one another. They decide how to divide the work and which other agents to consult. In a hierarchical system, coordination takes place at several levels. An agent can delegate parts of its task to agents at a lower level and report their combined results to the level above.
+
+Within a centrally organized system, the orchestrator can collect the results from individual agents for synthesis. It can also share intermediate results with the agents so they can respond to earlier contributions \autocite{zhu2026}. This difference in communication before synthesis provides the basis for the following comparison of subagents and agent teams.
+
+\subsection{Subagents}
+
+With subagents, an orchestrator can divide a task into parts.
+The orchestrator can use predefined subtasks or define them itself.
+It then delegates each subtask to a subagent. Each subagent receives a task
+description, completes its task in a separate context, and returns its result to the orchestrator.
+The orchestrator then uses these results to continue the task or produce the final output
+\autocite{lan2026, tran2025multi, zhu2026}. Figure~\ref{fig:sub-agents} shows an implementation
+in which the orchestrator is called the main agent.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[height=0.60\textwidth]{figures/Figure_Subagents.png}}
+    \caption[Subagents architecture]{Subagents architecture \autocite{anthropic2026a}.}
+    \label{fig:sub-agents}
+\end{figure}
+
+Keeping detailed work within the contexts of the subagents leaves more space in the
+context of the orchestrator for planning, verification, and synthesis. Independent subtasks can also be
+processed in parallel. Since subagents cannot inspect the work of other subagents, one contribution cannot
+directly cause conformity or pass an error to another subagent before synthesis
+\autocite{lan2026, chen2023, zhang2024}.
+
+The quality of the result depends on how the orchestrator divides the task, describes the subtasks,
+and combines the results. Missing information can lead to redundant or irrelevant work. A
+result without sufficient evidence can also be difficult for the orchestrator to evaluate
+\autocite{lan2026}. Subagents also cannot critique or revise the contributions of other subagents. Errors may
+therefore remain until the orchestrator evaluates the results
+\autocite{du2024}.
+
+\subsection{Agent Teams}
+
+With agent teams, agents work in separate contexts, as subagents do. Both patterns can start with each agent giving its own answer to the same question. In agent teams, the agents can then read the other answers, respond to the arguments, and revise their own answers \autocite{du2024, ebrahimi2025, tran2026single}. Figure~\ref{fig:agent-teams} shows
+an implementation in which the orchestrator is called the main agent (team lead).
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[height=0.60\textwidth]{figures/Figure_Agent_Teams.png}}
+    \caption[Agent teams architecture]{Agent teams architecture \autocite{anthropic2026}.}
+    \label{fig:agent-teams}
+\end{figure}
+
+Some studies of agent teams report better reasoning, factuality, or task performance than with
+single agents or non-communicating agents. These results depend on the tasks, models, and comparison
+conditions. They do not show that agent teams are always better \autocite{chen2023, du2024}.
+
+Communication can also reduce output quality. An agent may change a correct answer after receiving
+incorrect feedback from another agent. Repeated exchange can lead to conformity within the group.
+One weak or adversarial member can
+therefore influence several agents before the final output is produced
+\autocite{chen2023, ebrahimi2025, zhang2024}.
+
+The effect also depends on the decision protocol. \textcite{kaesberg2025} compared seven protocols
+in multi-agent debate. Voting performed better for the examined reasoning tasks. Protocols that
+required a certain level of agreement during the discussion performed better for the examined
+knowledge tasks. Additional discussion rounds before voting
+reduced performance. \textcite{kim2026} also found that the effect of coordination depended on the
+task, model capability, and architecture.
+
+\section{Human-AI Reliance}
+\label{sec:human-ai-reliance}
+
+\subsection{Trust and Reliance}
+\label{sec:trust-reliance}
+
+Trust in \gls{ai} describes the belief that an \gls{ai} system can meet a specific expectation in a task. The user accepts risk when acting on the output of the system. This belief should match what the \gls{ai} system can do. The goal is therefore not to maximize trust. Trust should instead be calibrated to what the \gls{ai} can and cannot do \autocite{jacovi2021, zhang2020}.
+
+Trust is a psychological attitude and is often measured with self-reports. Reliance is observable behavior, such as accepting advice. Trust and reliance can be related, but they describe different concepts \autocite{scharowski2022}.
+
+\textcite{klingbeil2024} found that participants who reported greater trust in the \gls{ai} system were more likely to follow the advice. In contrast, \textcite{schrills2026} found only weak relationships between trust and reliance. Reliance in their study corresponded to the system reliability that participants had been told.
+
+\subsection{Appropriate Reliance}
+\label{sec:appropriate-reliance}
+
+In \gls{ai}-assisted decision-making, people receive \gls{ai} advice and decide whether to follow it or rely on their own judgment. Ideally, they should follow correct \gls{ai} advice when their own answer is incorrect. When their own answer is correct and the \gls{ai} advice is incorrect, they should keep their own answer. They should not always rely on the human or always rely on the \gls{ai}. This ability is called appropriate reliance \autocite{schemmer2022}.
+
+The framework by \textcite{schemmer2023} measures two aspects of this behavior. Correct \gls{ai} reliance means following correct \gls{ai} advice after an incorrect initial answer. Correct self-reliance means retaining a correct initial answer when the \gls{ai} advice is incorrect. A person can perform well in one dimension and poorly in the other. A single reliance rate would hide this difference.
+
+Appropriate reliance is not the same as final accuracy. A final answer alone does not show whether a person selected the better source. This is especially relevant when the person and the \gls{ai} give the same answer. Accuracy only describes whether the final answer is correct. Both reliance dimensions are therefore defined only for cases in which the person and the \gls{ai} disagree \autocite{schemmer2023}.
+
+From a performance perspective, appropriate reliance means that the human-\gls{ai} team performs better than both the human alone and the \gls{ai} alone. This outcome is called complementary team performance \autocite{bansal2021, schemmer2023}.
+
+\subsection{Overreliance}
+
+Overreliance occurs when a person replaces a correct initial answer with incorrect \gls{ai} advice \autocite{lai2021, schemmer2023}.
+
+One factor that can contribute to overreliance is automation bias. Users may treat automated advice as the default answer and examine it less carefully. Verification also requires time and effort, especially when users are uncertain about their own knowledge. Good system performance on earlier tasks can further create the expectation that the next answer will also be correct \autocite{parasuraman1997, lai2021}.
+
+\textcite{bucinca2021} found that cognitive forcing reduced overreliance. Depending on the condition, participants had to request the advice, make a decision before seeing it, or wait until it became available. The designs with the strongest reduction in overreliance received the lowest user ratings. This result shows a trade-off between error reduction, user acceptance, and effort.
+
+Explanations can have different effects on reliance. Across three \gls{ai}-assisted decision tasks, \textcite{bansal2021} found that explanations increased the acceptance of correct and incorrect advice. They did not improve complementary team performance. \textcite{vasconcelos2023} found that explanations reduced overreliance when they lowered the effort required for verification or increased the expected value of this effort. Explanations can therefore help when they provide useful evidence. Without such evidence, they may make advice more convincing without making it more reliable \autocite{fok2024}.
+
+Measures against overreliance should help users identify errors without reducing correct \gls{ai} reliance \autocite{bansal2021, bucinca2021, fok2024, vasconcelos2023}.
+
+\subsection{Underreliance}
+
+Underreliance has received less research attention than overreliance \autocite{lai2021}. Underreliance occurs when a person retains an incorrect initial answer even though the \gls{ai} advice is correct \autocite{lai2021, schemmer2023}. Low transparency, discomfort with automation, and high self-confidence can contribute to this behavior \autocite{lai2021, ibrahim2026}.
+
+Previous errors made by the \gls{ai} system can also contribute to underreliance. After observing an incorrect answer, users may become less willing to follow later advice. This response is associated with algorithm aversion, where people avoid an algorithm even when it performs better than a human forecaster \autocite{dietvorst}. Early errors can have a lasting effect on reliance, although this depends on how users interact with the system \autocite{kim2023}. This becomes underreliance when users reject correct \gls{ai} advice and retain an incorrect answer \autocite{schemmer2023}.
+
+The way additional advice is presented can also affect underreliance. \textcite{lu2024} found that automatically showing a second opinion from a human or another \gls{ai} reduced overreliance but increased underreliance. A different pattern appeared among participants who requested a human second opinion themselves. When the human advisor often agreed with the \gls{ai}, overreliance was lower without a significant increase in underreliance.
+
+\subsection{Factors That Shape Reliance}
+\label{sec:factors-reliance}
+
+Reliance depends on the interaction between the person, the task, the \gls{ai} system, and the interface. Prior knowledge and confidence in the initial answer matter alongside task difficulty and the consequences of an error. The \gls{ai} system can further influence reliance through its previous accuracy, uncertainty, and the form of its advice, while the interface determines when the advice appears and how much effort is needed to examine it. \textcite{eckhardt2025} therefore describe \gls{ai} reliance as a sociotechnical process rather than a stable characteristic of a user.
+
+Self-confidence is especially relevant when people choose between their own answer and conflicting \gls{ai} advice. Low confidence can make correct advice more useful, but it may also make incorrect advice harder to reject. High confidence can help people keep a correct answer despite incorrect \gls{ai} advice. It can also make them reject correct advice when their own answer is wrong. What matters is how well confidence matches the correctness of the answer. \textcite{ma2024} found that this match was related to appropriate reliance. Their interventions improved specific aspects of reliance and human-\gls{ai} team performance.
+
+Reliance can also change as users gain experience across repeated decisions. Expectations based on earlier correct or incorrect \gls{ai} advice may carry over to later trials, even when the new case is different. Although examining each new piece of advice can support careful decisions, doing so repeatedly requires effort. \textcite{raees2026} describe user engagement as a limited and costly resource, suggesting that reliance needs to be understood as behavior that develops over time under limited attention.
+
+\subsection{Reliance on LLM Advice}
+
+Traditional decision aids often provide one prediction for a specific task. With \glspl{llm}, users can ask follow-up questions and discuss different answers. Reliance can therefore develop over a conversation. The way an \gls{llm} communicates also matters. Clear explanations and confident wording can make its answers seem convincing. This may affect how competent and trustworthy they consider the system. A convincing answer can still be wrong. \glspl{llm} can produce false information or invent references, known as hallucinations. They may also agree with users even when the users are wrong. This behavior is called sycophancy. Such errors can be hard to detect without additional knowledge, especially when an answer makes several claims or the question has no single correct answer. Users may also rely on an \gls{llm} to search for information, evaluate it, and help them make decisions. Passing these activities to the system is called cognitive offloading. It can save effort, but it also gives users less practice in checking information themselves. Reliance on \glspl{llm} can therefore extend from following advice to relying on the system throughout the decision process \autocite{ibrahim2026}.
+
+\textcite{spatscheck2024} asked medical students to diagnose two patient cases before and after receiving correct or incorrect advice. To classify reliance, they used the four categories from \textcite{schemmer2023}, namely correct \gls{ai} reliance, correct self-reliance, overreliance, and underreliance. The study also varied the anthropomorphic style and level of detail of the advice. Diagnostic accuracy increased from 55 to 61 percent after participants received the advice. Anthropomorphic design reduced trust in this experiment. The authors relate this result to an unusual and uncomfortable sense of familiarity. Table~\ref{tab:spatscheck-reliance-outcomes} shows the reliance outcomes reported in the study.
+
+\begin{table}[H]
+    \centering
+    \caption[Reliance outcomes in Spatscheck et al.]{Reliance outcomes in the clinical decision task}
+    \label{tab:spatscheck-reliance-outcomes}
+    \includegraphics[width=\textwidth]{figures/Table_Spatscheck_Reliance_Outcomes.pdf}
+    \par\smallskip
+    \begin{minipage}{\textwidth}
+        \footnotesize
+        Reproduced from Table~3 in \textcite{spatscheck2024}, licensed under
+        \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+    \end{minipage}
+\end{table}
+
+\section{Measuring Appropriate Reliance}
+\label{sec:measuring-reliance}
+
+\subsection{The Measurement Framework}
+
+\textcite{schemmer2022} proposed a two-dimensional approach to measuring appropriate reliance. \textcite{schemmer2023} later formalized the framework in an experiment with 200 participants, using the term appropriateness of reliance for the measurement concept. The measures use disagreement trials, in which the initial answer does not match the \gls{ai} advice. Agreement trials do not reveal reliance behavior because the advice only confirms the answer. Figure~\ref{fig:reliance-outcomes} shows the possible cases \autocite{schemmer2023}.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax]{figures/Figure_Reliance_Outcomes.png}}
+    \caption[Reliance outcomes]{Reliance outcomes \autocite{schemmer2023}.}
+    \label{fig:reliance-outcomes}
+\end{figure}
+
+\subsection{Sequential Judge-Advisor Design}
+\label{sec:judge-advisor-design}
+
+In the judge-advisor paradigm, a person first answers a question without \gls{ai} support, then receives \gls{ai} advice and makes a final decision. Comparing the initial and final answers shows whether the person followed the advice. Deciding when to follow the advice can be difficult if \gls{ai} errors have no recognizable pattern. In this case, it may be more reasonable to rely on the source that is correct more often overall than to judge each piece of advice separately. Random errors can therefore limit the level of appropriate reliance that participants can achieve \autocite{schemmer2023}.
+
+\subsection{Relative AI Reliance and Relative Self-Reliance}
+\label{sec:reliance-measures}
+
+The four reliance outcomes can only be distinguished in disagreement trials. If the initial answer is wrong and the \gls{ai} advice is correct, following the advice is correct \gls{ai} reliance. Keeping the incorrect answer is underreliance. If the initial answer is correct and the \gls{ai} advice is wrong, keeping the initial answer is correct self-reliance. Following the incorrect advice is overreliance. Two measures summarise these outcomes across $N$ trials. \Gls{rair} measures how often a person follows correct \gls{ai} advice when their own answer is wrong. \Gls{rsr} measures how often a person keeps a correct initial answer when the \gls{ai} advice is wrong \autocite{schemmer2023}.
+
+\begin{equation}
+\label{eq:rair}
+\mathit{RAIR} = \frac{\sum_{i=1}^{N} \mathit{CAIR}_i}{\sum_{i=1}^{N} \mathit{CA}_i}
+\end{equation}
+
+\begin{equation}
+\label{eq:rsr}
+\mathit{RSR} = \frac{\sum_{i=1}^{N} \mathit{CSR}_i}{\sum_{i=1}^{N} \mathit{IA}_i}
+\end{equation}
+
+In the equations, $i$ refers to a trial. $\mathit{CA}_i$ marks a trial in which the initial answer is wrong and the \gls{ai} advice is correct. $\mathit{CAIR}_i$ marks whether the person follows the correct advice in that trial. Similarly, $\mathit{IA}_i$ marks a trial in which the initial answer is correct and the \gls{ai} advice is wrong. $\mathit{CSR}_i$ marks whether the person keeps the correct initial answer. Each variable is 1 when its condition is met and 0 otherwise. Each measure therefore divides the number of correct reliance decisions by the number of trials in which that type of reliance was possible. Together, \gls{rair} and \gls{rsr} measure these two aspects of appropriate reliance, with both values ranging from zero to one \autocite{schemmer2023}.
+
+\subsection{Interpretation and Limitations}
+\label{sec:reliance-interpretation}
+
+Following most \gls{ai} advice can lead to many correct final answers when the \gls{ai} is usually correct. This does not show that a person can tell when the \gls{ai} is wrong. Figure~\ref{fig:reliance-decision-quality} shows why the choice of advice matters. In all examples, the \gls{ai} gives correct advice equally often, and the person follows the advice equally often. Final accuracy still varies because the person follows different pieces of advice \autocite{schoeffer2025}.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=\dimexpr0.75\textwidth-2\fboxsep-2\fboxrule\relax]{figures/Figure_Reliance_Decision_Quality.pdf}}
+    \caption[Reliance and decision quality]{Reliance and decision quality \autocite{schoeffer2025}.}
+    \label{fig:reliance-decision-quality}
+\end{figure}
+
+There is no single \gls{rair} or \gls{rsr} value that indicates appropriate reliance in every task. The number of trials used to calculate each value can also vary between participants and conditions. These trial counts should therefore be reported alongside the two values \autocite{schemmer2023, schoeffer2025}.
+
+\textcite{guo2024} explain that a rational decision also depends on what a person already believes, what information is available, and what consequences the decision may have. \Gls{rair} and \gls{rsr} do not directly measure these factors.
+
+\textcite{raees2026} note that many reliance studies use simplified tasks. Their results may therefore not fully apply to other settings. Asking participants to answer before seeing \gls{ai} advice can also affect their behavior. It may reduce overreliance or make them more likely to keep their first answer. The results may therefore be different when \gls{ai} advice is available from the start \autocite{schemmer2023}.
+
+Attention checks assess whether participants pay attention to the study material. An instructed-response item explicitly asks them to select a particular response. The answer therefore depends on following the instruction rather than knowing the correct answer to a task \autocite{oppenheimer2009}. In web surveys, \textcite{gummer2021} found that participants who failed these checks also showed more signs of low response quality, such as inconsistent answers and very fast responses. Their findings also suggest that attention can change between survey contexts. A passed check therefore does not establish that a person was attentive throughout a study. Reliance studies have also used questions with an obvious answer. In one study, participants stated the color of grass at the start of the experiment \autocite{schemmer2023}. Attention checks serve a different purpose from comprehension questions, which assess understanding of the task, and confidence ratings, which capture certainty about a decision.
+
+\section{Reliance Cues in Multi-Agent Systems}
+\label{sec:multi-agent-reliance}
+
+\subsection{Multi-Agent Systems as Sources of Advice}
+
+When users can see the answer from each agent, they can treat the agents as separate sources of advice \autocite{taudien2024, tsuchiya2026}. In agent teams, users may also see how one agent responds to the reasoning of another \autocite{chiang2024, pareek2026}. Whether users can recognize the \gls{op} therefore depends in part on what the interface shows.
+
+\subsection{Presenting Agent Answers and Communication}
+\label{sec:multi-agent-presentation}
+
+An interface can show the final advice on its own or include the answers from individual agents. Showing these answers can change how much weight users give the final advice \autocite{taudien2024}. Figure~\ref{fig:multi-agent-interface-variants} shows the five interfaces studied by \textcite{pareek2026}. The first showed only the final answer. The others also showed individual answers, explanations, criticism, or debate.
+
+The twelve participants used agreement and disagreement between agents to judge how much they could trust the advice. For some, the fact that several agents worked on the question was itself a reason to trust the answer. When an agent questioned an explanation, participants could also consider the reason for the criticism. All final answers in the study were correct, so it remains open how participants would use these cues when the advice is wrong \autocite{pareek2026}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/Figure_Multi_Agent_Interface_Variants.png}
+    \caption[Multi-agent interfaces]{Multi-agent interfaces \autocite{pareek2026}.}
+    \label{fig:multi-agent-interface-variants}
+\end{figure}
+
+Checking a reason takes more effort than counting votes. In the present study, participants can see at a glance whether two agents chose the same answer. To compare their reasons, they need to open the details and read both explanations. Participants in the study by \textcite{pareek2026} often preferred a short answer with the option to read more. Participants can therefore reach the same decision after reading different amounts of information. Their final choice alone does not show which arguments they considered \autocite{raees2026}.
+
+\subsection{Informational and Normative Influence}
+\label{sec:informational-normative-influence}
+
+Matching advice from several sources can influence a user through two mechanisms. Informational influence occurs when agreement serves as evidence that an answer is correct. Normative influence occurs when a person follows a group to receive approval or avoid rejection. Both mechanisms can produce the same final choice, but they have different causes.
+
+\textcite{zhong2026} compared advice from human and \gls{ai} sources. Both types of advice produced a similar level of informational influence in their studies. Normative influence was weaker for \gls{ai} advice. The authors relate this difference to the lower social pressure of an \gls{ai} source.
+
+\subsection{Source Independence and Argument Diversity}
+\label{sec:source-independence}
+
+Communicative isolation is not the same as statistical independence. Subagents cannot copy or directly reinforce a peer response before synthesis. They can still make similar errors because they use the same base model or share learned patterns \autocite{denisov-blanch2026}. Agreement among subagents therefore does not necessarily provide independent confirmation.
+
+\textcite{zhu2026a} show that selecting more diverse initial answers can improve multi-agent debate. Different roles are one way to encourage diversity. \textcite{chan2023} found that debate accuracy on the benchmark was higher when agents received different role descriptions than when they all received the same one.
+
+The aim of assigning different perspectives is to produce distinguishable arguments that agents can support or question during communication. Different arguments alone do not establish that the errors made by the agents are independent.
+
+\subsection{How Agreement and Disagreement Affect Reliance}
+\label{sec:consensus-dissent}
+
+Agreement can suggest that several sources reached the same conclusion. Users may therefore examine the advice less carefully. Agreement can act as a reliance cue even when the sources are not independent \autocite{tsuchiya2026}.
+
+\textcite{tsuchiya2026} compared groups of one, three, and five \gls{ai} agents across three tasks. They also varied how much the agents agreed and how human-like they appeared. In two tasks, participants made more correct decisions with three agents than with one. Increasing the number to five did not improve accuracy further. When the agents mostly agreed, participants followed incorrect majority advice more often. This increased overreliance. A single \gls{ai} that disagreed with the majority reduced the pressure to follow the group. When disagreement was widespread, participants became confused and found it harder to decide when to follow the advice. For groups of three agents, the study compared trials in which all agents gave the same answer with trials in which one agent disagreed. In all three tasks, \gls{rsr} was lower and \gls{rair} was higher when all three agents agreed. The researchers did not assign this distribution of answers. It resulted from the predictions of the models and was analyzed as an observed factor.
+
+An agent can help users check an answer by explaining what may be wrong with it. Several different answers without clear reasons can make this harder. \textcite{chiang2024} found that an \gls{llm} providing counterarguments helped participants use advice more appropriately and make more correct decisions in some group tasks. These effects were not found in all cases.
+
+\section{Hypotheses}
+\label{sec:hypotheses}
+
+\subsection{Comparing Subagents and Agent Teams}
+
+The hypotheses describe how reliance is expected to change when agents can communicate. They apply to the subagents and agent teams \glspl{op} as implemented in this study.
+
+RQ1 asks whether the \gls{op} affects \gls{rsr}. RQ2 asks whether the effect on \gls{rsr} is more negative than the effect on \gls{rair}. For each measure, the value for subagents is subtracted from the value for agent teams. A negative result means that the value is lower with agent teams.
+
+\subsection{Expected Effect on Relative Self-Reliance}
+
+As described in Section~\ref{sec:orchestration-patterns}, subagents work separately, while agents in a team can read and respond to one another before the final advice is presented. These exchanges give users additional information about how the advice was produced. \textcite{pareek2026} found that users interpreted agent explanations, criticism, and agreement as cues for judging the trustworthiness of multi-agent advice. Agreement between all three agents was also linked to lower \gls{rsr}, but this finding concerns agreement rather than communication \autocite{tsuchiya2026}.
+
+Communication can also influence the positions of the agents. \textcite{tian2025} found that agents followed the group more often and reached agreement too early when they could see ongoing votes. In multi-agent debate, agents also frequently changed a correct answer to an incorrect one after reading the reasoning of other agents. They tended to agree instead of questioning flawed reasoning \autocite{wynn2025}. Where agents can change their answers, an agent in the minority may therefore adopt the majority position. In the present study, the votes are held constant. The comparison instead concerns how users interpret the discussion and mutual support of arguments before the final advice.
+
+\textcite{lee2026} found that agreement between agents influenced users' opinions and confidence. As more agents agreed, users could see this as stronger evidence for the answer, even when the information stayed the same. In the present study, the agents keep their votes. In an agent team, one agent can give a reason for agreeing with another agent. H1 assumes that users who see this reply may give the advice more weight. If the advice is wrong, users may then be more likely to change a correct initial answer. This would lead to lower relative self-reliance (RSR).
+
+\begin{quote}
+\textbf{H1.} Participants show lower \gls{rsr} with agent teams than with subagents.
+\end{quote}
+
+Lower \gls{rsr} also means a higher rate of overreliance on these trials.
+
+\subsection{No Directional Hypothesis for Relative AI Reliance}
+
+Communication could make correct advice easier to accept if agents improve their arguments or reach agreement. Showing the separate predictions behind a final answer can also make users give that answer more weight, even when it stays the same \autocite{taudien2024}.
+
+Communication can also make advice harder to judge when agents disagree or users have more to read. Users differ in how much process information they want, and widespread disagreement can make it harder to decide when to follow the advice \autocite{pareek2026, tsuchiya2026}. These studies do not clearly show whether communication will increase or reduce \gls{rair}. No separate directional hypothesis is therefore proposed for this measure. The effect of the \gls{op} on \gls{rair} is calculated for RQ2, which compares it with the effect on \gls{rsr}.
+
+\subsection{Expected Difference Between Effects on RSR and RAIR}
+
+Rejecting advice can require users to check its arguments and defend their own answer. Accepting the final advice may require less effort. \textcite{vasconcelos2023} describe reliance as a choice shaped by the costs and benefits of checking AI advice. Their studies show that the effort required to understand and verify explanations affects overreliance. In agent teams, checking the exchange between several agents may require more effort than following their final advice.
+
+Additional arguments may also lead users to question their initial answer. \textcite{dejong2025} studied the rationale of an AI agent shown alongside a distribution of human answers. Participants conformed more when the agent supported the majority, and lower confidence was associated with greater conformity. Some participants reported reconsidering their answers because the agent provided a reason they had not considered. In an agent team, an extra reason for the majority answer may lead users to doubt a correct initial answer. A reply from an agent that disagrees could also help users see an error in the majority answer. In some group tasks, counterarguments helped participants judge AI advice \autocite{chiang2024}. In the present study, all three agents give the same answer in most trials. Users who open the replies in these trials may therefore see more reasons to follow the advice.
+
+The replies in an agent team may make users more willing to follow the advice. If users follow incorrect advice more often after a correct initial answer, RSR decreases. If they follow correct advice more often after a wrong initial answer, RAIR increases. H1 focuses on the first case. H2 asks whether the change from subagents to agent teams is more negative for RSR than for RAIR.
+
+\begin{quote}
+\textbf{H2.} Compared with subagents, agent teams have a more negative effect on \gls{rsr} than on \gls{rair}.
+\end{quote}
+
+H2 compares the effects of the \gls{op} on the two reliance measures. It does not require both measures to decrease and does not predict whether \gls{rair} increases, stays the same, or decreases. Section~\ref{sec:primary-tests} formalizes both hypotheses as differences between the \glspl{op}.

@@ -1,0 +1,31 @@
+\chapter{Study Raw Data}
+\label{app:raw-data}
+
+The study records are provided as a digital supplement in \textattachfile[color=0 0 0,mimetype=application/zip,description={Study raw data and data dictionary}]{appendices/study_raw_data.zip}{study\_raw\_data.zip}. The archive is attached to this PDF and is also included in the thesis files under appendices/. The archive contains the study records in CSV and JSON format. It also includes the RSR and RAIR scores for each of the 55 participants in the analysis. The data dictionary explains each column, and the README describes how to use the files. The study records and the analysis scripts are also available in a public GitHub repository at {\urlstyle{same}\url{https://github.com/KevPtsm/master_thesis_study_data}}.
+
+\section{Scope and Contents}
+
+\begin{table}[H]
+    \centering
+    \caption{Files in the raw data archive.}
+    \label{tab:raw-data-files}
+    \small
+    \setstretch{1}
+    \begin{tabular}{p{0.34\textwidth}rp{0.46\textwidth}}
+        \toprule
+        File & Rows & Contents \\
+        \midrule
+        sessions.csv & 88 & Assignment, session status, and record counts. \\
+        main\_trials.csv & 2,335 & Main-trial answers, advice, transcripts, timings, and detail openings. \\
+        attention\_checks.csv & 109 & Available attention-check records. \\
+        block\_ratings.csv & 115 & Confidence ratings after each block. \\
+        participant\_scores.csv & 55 & Derived \gls{rsr} and \gls{rair} scores, eligible-trial counts, and differences for the main analysis. \\
+        reliance\_open.csv & 55 & Exploratory scores using only trials with opened details. Undefined scores are blank. \\
+        raw\_data.json & -- & The four record tables with structured fields. \\
+        data\_dictionary.csv & -- & Definitions of all CSV columns. \\
+        README.md & -- & Scope, coding, missing records, and export procedure. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The export contains the 88 sessions from the recruitment period reported in Section~\ref{sec:results-sample}, including incomplete sessions. The field included\_in\_analysis identifies the 55 sessions used in the analyses, which provide 2,200 main trials and 110 confidence ratings. The source records were exported on 13 November 2026. Sessions created after the recruitment period are not included. The file participant\_scores.csv contains only the included sample and reports calculated values rather than raw observations. The exported main trials reproduce the sample sizes, agreement and disagreement counts, initial and final accuracy, and mean reliance scores in Sections~\ref{sec:results-eligible}, \ref{sec:results-scores}, and~\ref{sec:results-accuracy}.

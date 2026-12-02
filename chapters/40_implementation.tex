@@ -1,0 +1,134 @@
+\chapter{Implementation}
+\label{chap:implementation}
+
+\section{Platform Scope and Architecture}
+\label{sec:platform-architecture}
+
+The study platform is a web application built with Next.js, React, TypeScript, and Tailwind CSS and hosted on Vercel. It has a user interface and three server-side API routes. The assignment route selects the study sequence. The orchestration route coordinates the \gls{ai} agents through the OpenAI API, and the logging route saves the study data in a Supabase database.
+
+The platform controls the order in which participants complete the study and shows the instructions, task items, agent contributions, final advice, and response fields. It keeps track of the current phase, block, and question in the browser.
+
+The browser requests \gls{ai} advice from the orchestration route and receives a complete transcript. It sends completed trial records to the logging route.
+
+\FloatBarrier
+
+\section{Study Flow Control}
+\label{sec:study-flow-control}
+
+The starting page presents the study information and uses three required checkboxes for eligibility, device use, and consent to participation and data processing. The start button remains disabled until all three boxes are selected to confirm the requirements described in Section~\ref{sec:eligibility-criteria}. Figure~\ref{fig:study-entry} shows the starting page and its checkboxes.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.86\textwidth,height=0.64\textheight,keepaspectratio]{figures/Screen_Study_Start.png}}
+    \caption[Study entry]{Study entry.}
+    \label{fig:study-entry}
+\end{figure}
+
+A state machine controls the study phases. It determines which screen is shown and when the platform moves to the next phase. Before participants can begin, they are assigned a session ID that is linked to their order of \glspl{op} and item sets.
+
+The assignment route selects one of the four sequences in Table~\ref{tab:condition-counterbalancing}. It reads the previous assignments from the database and chooses the sequence that has been assigned least often. If several sequences have been assigned equally often, it chooses randomly between those with the lowest count. The platform shuffles the items for each block. It also sets whether the advice in each trial should be correct or incorrect.
+
+The platform implements the vote distribution and agent roles described in Sections~\ref{sec:vote-distribution} and~\ref{sec:manipulated-difference} using the trial plan. It sends these settings to the orchestration route.
+
+The practice trial uses the same trial component as the main trials, with the first assigned \gls{op} and correct advice.
+
+The comprehension check is implemented as a multiple-choice form. Figure~\ref{fig:comprehension-check-screen} shows its three questions.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax,height=0.74\textheight,keepaspectratio]{figures/Screen_Comprehension_Check.png}}
+    \caption[Comprehension check]{Comprehension check.}
+    \label{fig:comprehension-check-screen}
+\end{figure}
+
+\begin{samepage}
+The controller selects the block introduction described in Section~\ref{sec:manipulation-presentation} according to the assigned \gls{op}. The first introduction appears after participants pass the comprehension check and the second after they submit their first confidence rating. Figure~\ref{fig:block-introductions} shows both screens.
+\par\end{samepage}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.9\textwidth]{figures/Screen_Subagents_Block_Intro.png}}\par\medskip
+    \fbox{\includegraphics[width=0.9\textwidth]{figures/Screen_Agent_Teams_Block_Intro.png}}
+    \caption[Block introductions for subagents and agent teams]{Block introductions for subagents (top) and agent teams (bottom).}
+    \label{fig:block-introductions}
+\end{figure}
+
+The block controller inserts the attention check at its planned position. It uses the same trial component with a separate check item and sets all three agents to give the same incorrect answer.
+
+After each block, the flow controller opens a confidence screen implemented as a React component. The seven-point rating described in Section~\ref{sec:decision-confidence} uses radio buttons. The continue button remains disabled until a rating is selected. On confirmation, the controller sends the rating to the logging route and opens the introduction to the next block or the final screen. Figure~\ref{fig:confidence-screen} shows the rating screen.
+
+The final screen displays the participation code, instructions for requesting a participant hour, and the debriefing. It also shows whether all data have been saved. Figure~\ref{fig:study-completion} shows the upper section with an example participation code.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.86\textwidth]{figures/Screen_Study_End.png}}
+    \caption[Study completion]{Study completion.}
+    \label{fig:study-completion}
+\end{figure}
+
+\FloatBarrier
+
+\section{Trial Interface and Process Visibility}
+\label{sec:trial-interface}
+
+The trial component implements the advice presentation of both \glspl{op}. It uses separate response fields for the initial and final answers. Both require a selection and confirmation. Confirming the initial answer locks the initial response fields and starts the request for \gls{ai} advice.
+
+The interface uses a light theme and limits the width of the content. The three agent cards appear next to each other on larger screens and below each other on smaller screens. The trial component uses the assigned \gls{op} to select one of the two descriptions quoted in Section~\ref{sec:manipulation-presentation} and displays it above the cards.
+
+Figure~\ref{fig:subagents-interface} shows the subagents description above the cards, with the details for Agent~1 open.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax,height=0.48\textheight,keepaspectratio]{figures/Screen_Subagents_Advice.png}}
+    \caption[Subagents interface]{Subagents interface.}
+    \label{fig:subagents-interface}
+\end{figure}
+
+Figure~\ref{fig:agent-teams-interface} shows the agent teams description above the cards. The open card also displays the agent's reply to the team.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax,height=0.48\textheight,keepaspectratio]{figures/Screen_Agent_Teams_Advice.png}}
+    \caption[Agent teams interface]{Agent teams interface.}
+    \label{fig:agent-teams-interface}
+\end{figure}
+
+While the system generates the agent contributions, the interface shows placeholders. The three initial agent answers appear together, and the final advice follows after a short delay. Each agent card shows the selected option, the object name, and a collapsible details area. Once all contributions are generated, both \glspl{op} use the same display timing.
+
+Both \glspl{op} display the majority answer and a short synthesis in the same format and position.
+
+The continue button remains disabled for a short delay after the advice is displayed. Participants can then open the final response fields.
+
+\FloatBarrier
+
+\section{Agent Orchestration}
+\label{sec:orchestration-service}
+
+Section~\ref{sec:study-design} explains how the study controls advice accuracy and the distribution of agent votes. The orchestration route on the server puts this design into practice. It receives the item identifier, the assigned \gls{op}, whether the advice should be correct or incorrect, and the planned roles for disagreement or criticism. It uses this information to coordinate the agents and produce advice based on the majority vote.
+
+The route uses the heights of the two objects to prepare the information in each agent prompt, following the rules in Section~\ref{sec:advice-generation-validation}. The prompts ask the agents to trust the supplied information and use it to explain their answer, without mentioning the prepared reference data or the system instructions.
+
+For each agent, the orchestration route builds a prompt with the planned perspective and reference information of that agent. It derives the everyday comparisons and the height difference from the two reference heights. Each agent call returns an answer and a short explanation in a fixed output schema.
+
+The orchestration route starts the three initial model calls in parallel. Their prompts contain no contributions from other agents. For subagents, it then calls the synthesizer. For agent teams, it first runs three reply calls in the order Agent 1, Agent 2, and Agent 3. Each reply prompt contains all initial assessments and any earlier replies. Because the replies are generated one after another, participants wait longer for the advice with agent teams.
+
+The orchestration route selects the reply instructions from the vote plan according to the agent teams protocol. Each prompt specifies the assigned role in the exchange and requires the agent to keep its initial answer. It requests one short sentence with at most 25 words.
+
+The route counts the final votes to determine the majority answer. These are the initial assessments for subagents and the replies for agent teams. The synthesizer receives the three final answers and their explanations, and its instructions require a short synthesis of the majority position without new evidence. The route applies the validation checks after the initial calls, after the reply calls, and after the synthesis. The returned transcript contains four messages for subagents and seven for agent teams, including the synthesis. Each message identifies the agent, phase, answer, and text so that the interface can display it in the matching card or final advice area.
+
+\FloatBarrier
+
+\section{Data Collection and Persistence}
+\label{sec:platform-persistence}
+
+The session record stores the assigned sequence, the order of \glspl{op} and item sets, the planned trial counts, and whether the sequence assignment was balanced. It also includes the participation code, the time when the session was created, and an optional participant identifier from the study link. All trial records are linked to the session identifier.
+
+Each main-trial record contains the position, block, \gls{op}, item, ground truth, planned advice correctness, and planned roles for disagreement or criticism. It also stores the initial and final answers, the displayed advice, and the full transcript. Timing data cover the start of the trial, answer selections and confirmations, the request and response, and the display of the advice and final response fields. Each opening and closing of agent details is stored with the agent number and time.
+
+Attention checks use a separate record type with the initial and final answers, advice, transcript, and timing data. After each block, a further record stores the confidence rating with the block and \gls{op}. The practice trial is not saved in these records.
+
+Completed records are sent to the logging route one after another. The route writes session data, main trials, attention checks, and block ratings to separate Supabase tables. Supabase requests are retried after temporary failures. A record keeps the same identifier across retries, so another request does not create a duplicate entry. The sequence assignments are kept in a separate table of the same database.
+
+The platform waits for all pending records before marking the session as completed. If saving is still in progress, the final screen asks participants to keep the window open. After confirmation, it tells them that they can close the window. If saving fails, an error message asks them to keep the page open and contact the researcher.
+
+\FloatBarrier

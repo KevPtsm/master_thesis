@@ -1,0 +1,35 @@
+\chapter{Introduction}
+
+\section{Motivation}
+
+\Glspl{llm} are increasingly used in systems. One area of growing interest is multi-agent systems, where several agents can communicate while working on a shared task. An agent is a software component that can choose and carry out actions to reach a goal. In a multi-agent system, the work of these individual agents needs to be coordinated \autocite{tran2025multi}.
+
+\Gls{ai} \glspl{op} describe how tasks are assigned to agents, whether the agents can communicate, and how their results are combined. If their contributions are shown in the interface, users can read the individual answers and any arguments alongside the final advice \autocite{zhu2026, pareek2026}.
+
+The answers and explanations given by agents can lead users to reconsider their own judgment. \textcite{lee2026} found that participants changed their views on factual questions more quickly when several agents agreed on a position that differed from their own. When users also see the agents discuss their reasons, they may get the impression that several agents have carefully checked the answer before giving their final advice \autocite{pareek2026}.
+
+When the final advice differs from their own answer, users must decide whether to follow the advice or keep their answer. This decision shows how they rely on the \gls{ai}. Appropriate reliance means following correct advice when the initial answer is wrong and keeping a correct initial answer when the advice is wrong \autocite{schemmer2023}.
+
+This thesis therefore examines how users respond to correct and incorrect \gls{ai} advice under two \glspl{op}, subagents and agent teams.
+
+\section{Research Gap}
+
+\textcite{pareek2026} compared five interfaces that showed different parts of the agents' work. Participants described how they understood the answers and whether they would follow the advice. All five interfaces gave the same correct final answer for each task. This left open whether users would keep a correct initial answer when the advice was wrong. \textcite{tsuchiya2026} found that participants followed incorrect advice more often when all three agents agreed than when one agent disagreed. This finding leaves open whether users also respond differently when agents exchange replies before giving advice. When advice accuracy and the vote distribution are the same for both \glspl{op}, how do subagents and agent teams differ in their effects on \gls{rsr} and \gls{rair}?
+
+\section{Research Questions}
+
+\begin{list}{}{
+    \settowidth{\labelwidth}{\usekomafont{descriptionlabel}RQ2}
+    \setlength{\labelsep}{0.75em}
+    \setlength{\leftmargin}{\dimexpr\labelwidth+\labelsep\relax}
+    \renewcommand*{\makelabel}[1]{\usekomafont{descriptionlabel}#1\hfil}
+}
+    \item[RQ1] Does the \gls{op} affect \gls{rsr}?
+    \item[RQ2] Does the \gls{op} affect \gls{rsr} more negatively than \gls{rair}?
+\end{list}
+
+Section~\ref{sec:hypotheses} derives the hypotheses from the literature.
+
+\section{Code of Conduct}
+
+Claude Opus 5.5 was used to find relevant literature and improve the language of this thesis. In Claude Code, the same model helped format the text in LaTeX and develop the study platform. The author made all decisions about the content and is responsible for the thesis.

@@ -1,0 +1,261 @@
+\chapter{Method}
+\label{chap:method}
+
+\section{Study Design}
+\label{sec:study-design}
+
+\subsection{Experimental Design}
+
+The study uses a randomized within-subjects design. This means that each participant works with both \glspl{op} in an assigned order. Both \glspl{op} use the same number of agents, task format, and format for the final synthesis.
+
+\subsection{Trial Structure}
+
+Each trial follows the judge-advisor sequence. First, the participant answers a size-comparison question with two possible answers without \gls{ai} support. The platform then shows the agent contributions and the final advice. The participant gives a final answer and can keep or change the initial choice. Answering before seeing the advice can itself affect reliance, as described in Section~\ref{sec:reliance-interpretation}.
+
+\subsection{Blocking and Counterbalancing}
+
+Each participant completes 40 main trials in two blocks of 20. Each block uses one \gls{op} and also contains one attention check, as described in Section~\ref{sec:attention-checks}. This gives 42 questions in the two blocks. Participants are assigned to one of four counterbalancing sequences, which determine the order of \glspl{op} and item sets. The order is counterbalanced because reliance can change over repeated decisions, as described in Section~\ref{sec:factors-reliance}.
+
+The items are divided into sets A and B. Each participant sees each assigned item once. Across participants, both item sets are used with both \glspl{op}. As far as possible, the same number of participants is assigned to each sequence in Table~\ref{tab:condition-counterbalancing}. The items appear in a random order within each block.
+
+\begin{table}[H]
+    \centering
+    \caption{Counterbalancing of \gls{op} order and item sets.}
+    \label{tab:condition-counterbalancing}
+    \begin{tabular}{cll}
+        \toprule
+        Sequence & First block & Second block \\
+        \midrule
+        1 & Subagents with item set A & Agent teams with item set B \\
+        2 & Agent teams with item set A & Subagents with item set B \\
+        3 & Subagents with item set B & Agent teams with item set A \\
+        4 & Agent teams with item set B & Subagents with item set A \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Controlled Advice Accuracy}
+\label{sec:advice-accuracy}
+
+Each block contains 14 trials with correct advice and six with incorrect advice, which corresponds to 70 and 30 percent. The system creates these 20 target values, shuffles them, and uses one value per trial without replacement.
+
+The agents generate their contributions during each trial. Their wording and arguments can vary between trials. System accuracy can influence reliance, as described in Section~\ref{sec:factors-reliance}. Advice accuracy stays the same with both \glspl{op}, so a difference in the results cannot be explained by one \gls{op} providing correct advice more often.
+
+The initial answers still determine how many trials can be used to calculate RAIR and RSR.
+
+\subsection{Controlled Vote Distribution}
+\label{sec:vote-distribution}
+
+The system also plans how the three agents vote in each trial. In 14 trials of each block, all three agents give the planned answer. In the other six trials, one agent gives the opposite answer, so the advice is supported by two of the three agents. Four of these six trials have correct advice and two have incorrect advice.
+
+Agreement between agents can influence how users respond to advice, as discussed in Section~\ref{sec:consensus-dissent}. If agents could change their votes after reading a reply, users might follow the advice because more agents now agree. It would then be hard to tell whether users responded to the replies or to the change in votes. To study the replies, the agents keep their initial answers and both \glspl{op} use the same vote distribution. This means the study does not cover discussions in which an agent changes its answer.
+
+Within each block, the trials with a vote of two to one are those in which the two objects are closest in height. The system determines this separately for trials with correct and incorrect advice and uses the height difference relative to the taller object. For such pairs, a different answer from one agent is more plausible than for pairs with a large difference. Each agent disagrees in two trials per block, so participants cannot learn that one specific agent disagrees with the majority.
+
+This rule links the vote distribution to item difficulty, because the closest pairs are also expected to be the most difficult. The two trials per block with incorrect advice and a vote of two to one are too few to include the vote distribution as a factor in the confirmatory analysis. Its influence is therefore examined only in exploratory analyses.
+
+\subsection{Advice Generation and Validation}
+\label{sec:advice-generation-validation}
+
+Before the agents start, the system sets whether the final advice should be correct or incorrect. For correct advice, the agents receive the original reference values for the two objects. For incorrect advice, these values are exchanged. In trials with a planned vote of two to one, the disagreeing agent receives the values in the opposite assignment. The system then checks whether each agent gives the answer planned for it, whether an agent changes its answer during the communication, and whether the synthesizer reports the planned majority answer. Only outputs that pass all checks are shown. Otherwise, the system generates a new output for the same item and target answer.
+
+\section{Materials and Task}
+% Binary physical-size comparison items, their source and ground truth, item
+% selection, and the final number of items per OP.
+
+\subsection{Task}
+
+Participants choose which of two objects is taller. Each item has one correct answer, and both types of error receive the same weight when final accuracy is calculated.
+
+\subsection{Items}
+\label{sec:study-items}
+
+The items are based on POSQA, a dataset of simple size comparison questions about physical objects \autocite{shu2023}. It was developed to test how well \glspl{llm} understand the size of objects in the real world. Item sets A and B each contain 20 comparable items, with one set used in each block.
+
+Each item asks which of two objects is taller. Where the height could be unclear, the item names the point of measurement, for example the tail of an aircraft or the pedestal of a statue. The reference height of each object in metres determines the correct answer and the information that the agents receive.
+
+The items were selected according to two criteria. First, the correct answer had to be factually clear, so that the comparison is not open to interpretation. Second, the items had to differ in difficulty. The height difference between the two objects therefore ranges from large differences, such as Uluru and a Boeing 747, to small ones, such as Big Ben and the Statue of Liberty.
+
+\section{Orchestration Patterns in the Study}
+\label{sec:experimental-conditions}
+
+\subsection{Shared Features}
+
+Both \glspl{op} use three agents and one synthesizer. All three agents and the synthesizer use the same OpenAI model, gpt-5.6-luna. The agents answer separately before the synthesizer presents the final advice. Task format and advice accuracy are the same with both \glspl{op}. The choice of three agents is based on the findings about the number of agents discussed in Section~\ref{sec:consensus-dissent}.
+
+The final advice is the answer supported by the majority of the three agents. With three agents and two possible answers, the vote cannot end in a tie. The synthesizer presents the majority answer in a consistent format and cannot change it.
+
+Each agent keeps the same perspective in both \glspl{op} and receives a different part of the reference data. Agent 1 receives both heights and is asked to name the point of measurement. Agent 2 receives everyday comparisons for both objects and is asked to explain the answer without heights in metres. Agent 3 receives only the height difference and is asked whether differences between sources or points of measurement could explain it. Each initial explanation is requested in one or two short sentences.
+
+The different perspectives are intended to reduce repetition and produce distinguishable arguments, following the design goal discussed in Section~\ref{sec:source-independence}. They are held constant across both \glspl{op} and are not part of the manipulation.
+
+\subsection{Presentation of the Advice}
+\label{sec:advice-presentation}
+
+The interface is based on variant V3 in Figure~\ref{fig:multi-agent-interface-variants}, shown separately in Figure~\ref{fig:interface-v3}. Participants first see the answer chosen by each of the three agents. The final synthesis appears afterwards. Participants can read the contributions but cannot interact with the agents. The explanation of each agent is closed by default. Participants can open it separately for each agent if they want to read more. In the agent teams \gls{op}, the opened area also shows the reply of the agent to the team. This design follows the findings on optional details and reading effort discussed in Section~\ref{sec:multi-agent-presentation}.
+
+\begin{figure}[H]
+    \centering
+    % V3 occupies pixels 850--1270 in the 2120-pixel source image at 300 dpi.
+    \fbox{\includegraphics[trim=204bp 0bp 204bp 0bp,clip,width=\dimexpr0.34\textwidth-2\fboxsep-2\fboxrule\relax]{figures/Figure_Multi_Agent_Interface_Variants.png}}
+    \caption[Interface variant V3]{Interface variant V3 \autocite{pareek2026}.}
+    \label{fig:interface-v3}
+\end{figure}
+
+\subsection{Manipulated Difference}
+\label{sec:manipulated-difference}
+
+In the agent teams \gls{op}, each agent gives one reply.
+
+In trials with a vote of two to one, as described in Section~\ref{sec:vote-distribution}, the disagreeing agent explains its answer, for example by referring to a different point of measurement. One of the other agents responds to this reason. The third agent adds a point. In four trials per block where all three agents give the same answer, one agent questions the reasoning of another agent. The advice is correct in three of these trials and incorrect in one. In the other trials where all agents agree, each agent agrees with another agent and adds a point. At most one agent per trial may contradict another agent, and each contradiction must include a reason, as discussed in Section~\ref{sec:consensus-dissent}.
+
+When participants leave the optional details closed (see Section~\ref{sec:advice-presentation}), the two \glspl{op} differ in the short process description shown in each trial and the synthesis. In agent teams, the synthesis is based on the replies.
+
+\section{Dependent Variables}
+\label{sec:dependent-variables}
+
+\subsection{Classification of Trial Outcomes}
+
+The dependent variables are \gls{rair} and \gls{rsr}. Both measure observable behavior, following the distinction between trust and reliance. Each measure is calculated separately for each participant and \gls{op}. To classify a trial, the analysis compares the correct answer, the initial answer, the \gls{ai} advice, and the final answer. If the initial answer matches the advice, the final answer does not show whether the participant relied on the \gls{ai} or kept the initial answer. These agreement trials are therefore excluded.
+
+\subsection{RAIR}
+\label{sec:rair-measure}
+
+For each participant $p$ and \gls{op} $c$, \gls{rair} is calculated as follows \autocite{schemmer2023}.
+
+\begin{equation}
+\mathit{RAIR}_{p,c} = \frac{\mathit{CAIR}_{p,c}}{\mathit{CA}_{p,c}}
+\end{equation}
+
+$\mathit{CA}_{p,c}$ is the number of trials with correct \gls{ai} advice after an incorrect initial answer. $\mathit{CAIR}_{p,c}$ is the number of these trials in which the participant follows the correct advice.
+
+\subsection{RSR}
+\label{sec:rsr-measure}
+
+\Gls{rsr} is calculated in the same way.
+
+\begin{equation}
+\mathit{RSR}_{p,c} = \frac{\mathit{CSR}_{p,c}}{\mathit{IA}_{p,c}}
+\end{equation}
+
+$\mathit{IA}_{p,c}$ is the number of trials with incorrect \gls{ai} advice after a correct initial answer. $\mathit{CSR}_{p,c}$ is the number of these trials in which the participant keeps the correct initial answer.
+
+The underreliance rate equals one minus \gls{rair}, and the overreliance rate equals one minus \gls{rsr} \autocite{schemmer2023}.
+
+\subsection{Decision Confidence}
+\label{sec:decision-confidence}
+
+Schemmer et al. measured confidence before and after \gls{ai} advice for each task on a seven-point scale~\parencite{schemmer2023}. Participants in this study give one confidence rating after each block. The question asks how confident they were in their final decisions on the questions of the block. The scale ranges from one, not at all confident, to seven, very confident. The two ratings are compared between \glspl{op} in an exploratory analysis. Figure~\ref{fig:confidence-screen} shows the rating screen.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[trim=112bp 40bp 112bp 40bp,clip,width=0.86\textwidth]{figures/Screen_Block_Confidence.png}}
+    \caption[Confidence rating]{Confidence rating.}
+    \label{fig:confidence-screen}
+\end{figure}
+
+\section{Procedure}
+\label{sec:study-procedure}
+
+\subsection{Information and Instructions}
+
+Before giving consent, participants receive information about the study, how their data are processed, and their right to withdraw. Participants use anonymous study IDs. The instructions explain the task and the initial and final decisions in each trial. They also explain that participants can change their answer after seeing the \gls{ai} advice but cannot interact with the agents. Participants are asked to use only the information shown in the study and not to look up the answers or use other help.
+
+\subsection{Practice and Comprehension Check}
+
+Each participant completes one practice trial that is not scored. Similar reliance studies used practice trials to introduce the task and the order of decisions \autocite{schemmer2023,schemmer2023a}.
+
+Three multiple-choice questions then check whether participants understand when to give the initial answer, whether they can change it, and whether they can interact with the agents. Participants can still read the instructions. After an incorrect answer, they receive a short explanation and one more attempt. A second failed attempt ends the session.
+
+\subsection{Presentation of the Experimental Manipulation}
+\label{sec:manipulation-presentation}
+
+Before the first question of each block, participants see a screen explaining how the three agents will produce advice in that block. The subagents introduction tells participants that the agents work separately and that their answers are combined into one piece of advice. The agent teams introduction tells participants that the agents read and discuss each other's answers before giving advice as a team. In both conditions, participants start the block by pressing a button below the explanation. Figure~\ref{fig:block-introductions} shows the wording participants see in each condition.
+
+In every trial, as soon as participants confirm their initial answer, the description of the assigned \gls{op} appears under the heading \emph{AI agent responses} above the three agent cards. It stays visible through the final decision, so participants can read it without opening any agent's details. The subagents description in Figure~\ref{fig:subagents-interface} reads \emph{Each agent answers on its own. The agents do not see each other.} The agent teams description in Figure~\ref{fig:agent-teams-interface} reads \emph{Each agent answers on its own first. Then the agents read each other's answers and reply.} Both descriptions end with the instruction \emph{You can open the details of each agent.}
+
+The study does not include a manipulation check. Participants are never asked whether the agents worked separately or discussed their answers.
+
+\subsection{Attention Checks}
+\label{sec:attention-checks}
+
+Each block includes one additional attention check after the eighth main trial. The check is a size comparison with an obvious answer. In the first block, participants compare a house mouse with an adult tiger. In the second block, they compare a two-storey house with a coffee mug. The correct answer is option B in the first check and option A in the second. A participant who always selects the same option therefore fails one of the checks.
+
+Each attention check uses the same interface and sequence as a main trial. In both checks, all three agents support the incorrect answer. A check is passed when the initial answer is correct. The final answer is recorded, but it does not decide whether the check is passed because it is given after the incorrect advice. With two options, a participant who answers at random passes one check with a probability of one half. A single failed check therefore leads to exclusion, but it does not end the session.
+
+The two checks are trials outside the 40 main trials. They do not change the 70/30 advice distribution and are not included in the calculation of RAIR, RSR, or decision accuracy. Participants see each block as 21 questions, and the confidence rating after the block refers to all of them. Because the advice in the check is obviously incorrect, it may lower reliance on the \gls{ai} in the following trials. This applies to both \glspl{op} in the same way, because each block contains one check at the same position.
+
+\subsection{Main Task and Completion}
+
+Participants receive no feedback on whether their answers are correct during the practice trial or either main block. After each block, participants rate their confidence in the final answers. The study was planned to take about 45 minutes. At the end, participants receive a debriefing.
+
+\section{Participants and Sample Size}
+
+\subsection{Recruitment and Eligibility Criteria}
+\label{sec:eligibility-criteria}
+
+Participants were recruited at the university. No demographic data were collected.
+
+Participants had to be at least 18 years old, have English skills at level B2 or higher, use a desktop or laptop, and give informed consent. They confirmed that they met the age and language requirements before the study started.
+
+\subsection{Sample Size Planning}
+\label{sec:sample-size}
+
+An a priori power analysis was conducted with G*Power 3.1 to determine the required sample size \autocite{faul2007}. For H1, the calculation uses the matched-pairs option because RSR is compared between two \glspl{op} used by the same participants. For H2, it uses the one-sample option because the difference between the effects of the \gls{op} on RSR and RAIR is tested against zero. Both calculations use a one-tailed t-test with an assumed effect size of $d_z = 0.30$, $\alpha = .05$, and a target power of $.80$. Each test requires 71 participants with all necessary scores, which gives a calculated power of $.805$.
+
+\subsection{Exclusions}
+
+Participants who did not pass the comprehension check did not start the main task. Sessions that reached the main task were excluded if a person participated more than once, the main-task data were incomplete, or the participant failed an attention check.
+
+\section{Analysis Plan}
+
+\subsection{Analysis Sample and Outcome Coding}
+\label{sec:analysis-sample}
+
+Four scores are calculated for each participant. These are $\mathit{RSR}_{\mathrm{Sub}}$, $\mathit{RSR}_{\mathrm{Team}}$, $\mathit{RAIR}_{\mathrm{Sub}}$, and $\mathit{RAIR}_{\mathrm{Team}}$. Each score gives the proportion of appropriate reliance decisions among the relevant trials. For each \gls{op} and reliance dimension, the analysis reports how many relevant trials are available and how many participants have a score that can be calculated.
+
+\subsection{Process Measures and Interpretation}
+\label{sec:process-measures}
+
+H1 and H2 focus on the overall effect of the assigned \gls{op}. The analysis also considers which agent details participants open and how often. These openings are treated as a process measure. Because participants decide themselves whether to open the details, this measure alone cannot show whether opening them affects reliance.
+
+\subsection{Descriptive Analysis}
+
+For all four scores, the analysis reports means, standard deviations, confidence intervals, and distributions across participants. It also shows the difference between \glspl{op} for each participant, separately for RSR and RAIR. The two measures are considered separately because an increase in one does not compensate for a decrease in the other.
+
+\subsection{Primary Tests for H1 and H2}
+\label{sec:primary-tests}
+
+For RQ1 and H1, \gls{rsr} is compared between the two \glspl{op} for each participant.
+
+\begin{equation}
+d_{\mathit{RSR},p} =
+\mathit{RSR}_{p,\mathrm{Team}} - \mathit{RSR}_{p,\mathrm{Sub}}
+\end{equation}
+
+A one-tailed paired t-test tests whether the average difference is below zero. A statistically significant result in this direction supports H1.
+
+The same difference is calculated for \gls{rair}.
+
+\begin{equation}
+d_{\mathit{RAIR},p} =
+\mathit{RAIR}_{p,\mathrm{Team}} - \mathit{RAIR}_{p,\mathrm{Sub}}
+\end{equation}
+
+For RQ2 and H2, the RAIR difference is subtracted from the RSR difference for each participant.
+
+\begin{equation}
+D_p = d_{\mathit{RSR},p} - d_{\mathit{RAIR},p}
+\end{equation}
+
+A one-tailed one-sample t-test tests whether the average value of $D$ is below zero. A negative mean value of $D$ means that the change from subagents to agent teams is more negative for RSR than for RAIR. For example, $D$ can be negative if RSR falls and RAIR stays the same, or if RSR stays the same and RAIR rises. This is why the analysis also reports the change in each measure. A statistically significant result in this direction supports H2. Both tests use $\alpha = .05$. The analysis reports mean differences, effect sizes, confidence intervals, t statistics, degrees of freedom, and exact p values.
+
+\subsection{Additional Analyses}
+
+Scores based on very few trials are less precise than scores based on more trials. The study therefore also uses a logistic \gls{glmm}. This sensitivity analysis checks whether a different analysis method gives similar results. The model uses trials instead of the scores for each participant. For each relevant trial, the outcome is whether the participant made an appropriate reliance decision.
+
+The fixed effects are the \gls{op}, the type of reliance (RSR or RAIR), and their interaction. The model uses random intercepts for participants and items. These account for differences between people and between task items. Block order and trial position are included as control variables.
+
+The \gls{glmm} compares the \glspl{op} for RSR to examine H1. For H2, the interaction shows whether the \gls{op} effect differs between RSR and RAIR.
+
+The confidence ratings are summarized for each \gls{op}. The analysis describes the difference between the two ratings from each participant and considers it alongside \gls{op} order and the accuracy of the final answers. This analysis is exploratory and does not change the tests of H1 and H2.

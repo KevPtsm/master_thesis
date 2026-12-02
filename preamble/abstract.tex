@@ -1,0 +1,46 @@
+% needed hear to properly insert blank pages for double page layout
+\cleardoublepage
+
+% use two mini pages for abstract
+\noindent\begin{minipage}{\textwidth}
+    \large
+    \textbf{Kurzfassung}\par
+    \small
+    \begingroup
+        \setlength{\parskip}{\baselineskip}
+        \setlength{\parindent}{0pt}
+        \input{preamble/abstract_ger}
+        \par
+    \endgroup
+
+    
+    \vspace{\baselineskip}
+    \normalsize
+    \textbf{Schlüsselwörter}\par
+    \vspace{0.5\baselineskip}
+    \small    
+    \input{preamble/keywords_ger}
+\end{minipage}
+
+%\vspace{1cm}
+\newpage
+
+\noindent\begin{minipage}{\textwidth}
+    \large
+    \textbf{Abstract}\par
+    \small
+    \begingroup
+        \setlength{\parskip}{\baselineskip}
+        \setlength{\parindent}{0pt}
+        \input{preamble/abstract_eng}
+        \par
+    \endgroup
+
+
+    \vspace{\baselineskip}
+    \normalsize
+    \textbf{Keywords}\par
+    \vspace{0.5\baselineskip}
+    \small
+    \input{preamble/keywords_eng}
+\end{minipage}

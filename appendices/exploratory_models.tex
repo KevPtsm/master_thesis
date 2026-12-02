@@ -1,0 +1,90 @@
+\chapter{Exploratory Model Details}
+\label{app:exploratory-models}
+
+\section{Disagreeing Agent}
+
+Tables~\ref{tab:app-disagreeing} and~\ref{tab:app-disagreeing-agreement} report the \glspl{glmm} from Section~\ref{sec:results-dissent}. Both examine whether participants change their answer more or less often when one agent disagrees. In Table~\ref{tab:app-disagreeing}, the effect of the disagreeing agent refers to subagents and \gls{rair} trials, while the results in Section~\ref{sec:results-dissent} are averaged over both \glspl{op}.
+
+\begin{table}[H]
+    \centering
+    \caption{Switching to the advice in disagreement trials.}
+    \label{tab:app-disagreeing}
+    \begin{tabular}{lrrrcr}
+        \toprule
+        Fixed effect & $b$ & $\mathit{SE}$ & $\mathit{OR}$ & 95\% CI & $p$ \\
+        \midrule
+        Intercept & 1.58 & 0.26 & 4.84 & $[2.91, 8.05]$ & $< .001$ \\
+        Disagreeing agent & $-1.27$ & 0.33 & 0.28 & $[0.15, 0.54]$ & $< .001$ \\
+        Agent teams & $-0.14$ & 0.19 & 0.87 & $[0.60, 1.28]$ & .484 \\
+        RSR trial & $-1.50$ & 0.21 & 0.22 & $[0.15, 0.34]$ & $< .001$ \\
+        Second block & $-0.48$ & 0.15 & 0.62 & $[0.46, 0.84]$ & .002 \\
+        Position within block & $-0.70$ & 0.14 & 0.50 & $[0.38, 0.66]$ & $< .001$ \\
+        Disagreeing agent $\times$ agent teams & 0.04 & 0.33 & 1.04 & $[0.55, 1.97]$ & .911 \\
+        Disagreeing agent $\times$ RSR trial & 1.33 & 0.35 & 3.80 & $[1.93, 7.47]$ & $< .001$ \\
+        \midrule
+        \multicolumn{6}{l}{Random intercept SD, participants 0.92, items 0.60, trials 964} \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip
+    \begin{minipage}{\textwidth}
+        \footnotesize\raggedright
+        Reference categories are subagents, \gls{rair} trials, the first block, and agreement between all three agents. Trial position is centered and its effect is given per ten trials.
+    \end{minipage}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Switching away from the advice in agreement trials.}
+    \label{tab:app-disagreeing-agreement}
+    \begin{tabular}{lrrrcr}
+        \toprule
+        Fixed effect & $b$ & $\mathit{SE}$ & $\mathit{OR}$ & 95\% CI & $p$ \\
+        \midrule
+        Intercept & $-4.15$ & 0.42 & 0.02 & $[0.01, 0.04]$ & $< .001$ \\
+        Disagreeing agent & 1.29 & 0.36 & 3.62 & $[1.80, 7.26]$ & $< .001$ \\
+        Agent teams & 0.19 & 0.35 & 1.20 & $[0.61, 2.39]$ & .595 \\
+        Second block & $-0.39$ & 0.35 & 0.68 & $[0.34, 1.35]$ & .272 \\
+        Position within block & $-0.32$ & 0.30 & 0.73 & $[0.41, 1.30]$ & .286 \\
+        \midrule
+        \multicolumn{6}{l}{Random intercept SD, participants 0.65, items 0.31, trials 1,236} \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip
+    \begin{minipage}{\textwidth}
+        \footnotesize\raggedright
+        Reference categories are subagents, the first block, and agreement between all three agents. Trial position is centered and its effect is given per ten trials.
+    \end{minipage}
+\end{table}
+
+\section{Opening the Agent Details}
+
+Table~\ref{tab:app-opening-block} reports the \gls{glmm} of appropriate decisions in disagreement trials with opened details, block, and reliance measure. Likelihood-ratio tests compare a model with and without the tested terms. The interactions of opened details with block improved the model, $\chi^2(2) = 7.83$, $p = .020$. In a model without the block terms, the interactions of opened details with the \gls{op} did not improve the model, $\chi^2(2) = 0.61$, $p = .736$. The random intercept for participants was estimated as zero in this model.
+
+\begin{table}[H]
+    \centering
+    \caption{Appropriate decisions with opened details by block.}
+    \label{tab:app-opening-block}
+    \begin{tabular}{lrrrcr}
+        \toprule
+        Fixed effect & $b$ & $\mathit{SE}$ & $\mathit{OR}$ & 95\% CI & $p$ \\
+        \midrule
+        Intercept & 0.86 & 0.25 & 2.36 & $[1.46, 3.81]$ & $< .001$ \\
+        Agent teams & $-0.23$ & 0.20 & 0.80 & $[0.54, 1.18]$ & .260 \\
+        RSR trial & $-1.37$ & 0.33 & 0.25 & $[0.13, 0.49]$ & $< .001$ \\
+        Opened details & 0.71 & 0.29 & 2.03 & $[1.14, 3.61]$ & .016 \\
+        Second block & $-0.40$ & 0.26 & 0.67 & $[0.40, 1.12]$ & .123 \\
+        Agent teams $\times$ RSR trial & 0.20 & 0.28 & 1.23 & $[0.70, 2.14]$ & .472 \\
+        Opened $\times$ RSR trial & $-0.33$ & 0.41 & 0.72 & $[0.32, 1.61]$ & .421 \\
+        Second block $\times$ RSR trial & 1.73 & 0.40 & 5.65 & $[2.56, 12.48]$ & $< .001$ \\
+        Opened $\times$ second block & 0.13 & 0.40 & 1.14 & $[0.52, 2.51]$ & .738 \\
+        Opened $\times$ second block $\times$ RSR trial & $-1.26$ & 0.57 & 0.28 & $[0.09, 0.86]$ & .026 \\
+        \midrule
+        \multicolumn{6}{l}{Random intercept SD, participants 0.00, items 0.63, trials 964} \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip
+    \begin{minipage}{\textwidth}
+        \footnotesize\raggedright
+        Reference categories are subagents, \gls{rair} trials, the first block, and closed details.
+    \end{minipage}
+\end{table}
